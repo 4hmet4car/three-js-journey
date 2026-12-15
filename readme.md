@@ -94,6 +94,7 @@ Deployment is handled by GitHub Actions.<br>
 ### Chapter 02 - Anvanced Projects
 
 09- [Patterns](https://4hmet4car-76-patterns.vercel.app/)<br>
+10- [Coffee Smoke](https://4hmet4car-77-coffee-smoke.vercel.app/)<br>
 
 ---
 
