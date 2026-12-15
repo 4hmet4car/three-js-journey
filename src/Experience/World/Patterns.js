@@ -506,6 +506,13 @@ export const patterns = {};
 }
 
 {
+  const depthUV = parallaxUV(uv(), 0.5);
+
+  const pattern = depthUV;
+  patterns.simpleParallax = pattern;
+}
+
+{
   const depthUV = parallaxUV(uv(), 0.5).xy;
   const causticsInput = vec3(depthUV.mul(6), time.mul(0.3));
   const causticsNoise = mx_worley_noise_float(causticsInput).pow(6);
