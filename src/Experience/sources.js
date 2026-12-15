@@ -31,11 +31,11 @@ export default [
   //         'textures/environmentMaps/0/nz.jpg',
   //     ]
   // },
-  // {
-  //     name: 'heritage',
-  //     type: 'gltfModel',
-  //     path: 'models/DamagedHelmet/glTF/DamagedHelmet.gltf'
-  // },
+  {
+    name: 'bakedModel',
+    type: 'gltfModel',
+    path: 'bakedModel.glb',
+  },
   // {
   //     name: 'displacementMap',
   //     type: 'texture',
@@ -51,11 +51,11 @@ export default [
   //     type: 'texture',
   //     path: 'picture-3.png'
   // },
-  {
-    name: 'uvChecker',
-    type: 'texture',
-    path: 'uvChecker.png',
-  },
+  // {
+  //   name: 'uvChecker',
+  //   type: 'texture',
+  //   path: 'uvChecker.png',
+  // },
   // {
   //     name: 'portal',
   //     type: 'dracoModel',

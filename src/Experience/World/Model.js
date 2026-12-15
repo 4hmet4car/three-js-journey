@@ -1,36 +1,24 @@
-import { Mesh, MeshStandardNodeMaterial, TorusKnotGeometry } from 'three/webgpu';
 import Experience from '../Experience.js';
-import { TORUS_KNOT } from '../constants.js';
+import { MODEL } from '../constants.js';
 
 export default class Dummy {
   constructor() {
     this.experience = new Experience();
+    this.resources = this.experience.resources;
     this.scene = this.experience.scene;
 
-    this.setGeometry();
+    this.setModel();
     this.setMaterial();
-    this.setMesh();
   }
 
-  setGeometry() {
-    this.geometry = new TorusKnotGeometry(
-      TORUS_KNOT.GEOMETRY.RADIUS,
-      TORUS_KNOT.GEOMETRY.TUBE_RADIUS,
-      TORUS_KNOT.GEOMETRY.TUBULAR_SEGMENTS,
-      TORUS_KNOT.GEOMETRY.RADIAL_SEGMENTS,
-    );
+  setModel() {
+    this.model = this.resources.items.bakedModel.scene;
+    this.scene.add(this.model);
   }
 
   setMaterial() {
-    this.material = new MeshStandardNodeMaterial();
-  }
-
-  setMesh() {
-    this.mesh = new Mesh(this.geometry, this.material);
-    this.mesh.castShadow = TORUS_KNOT.MESH.CAST_SHADOW;
-    this.mesh.receiveShadow = TORUS_KNOT.MESH.RECEIVE_SHADOW;
-    this.mesh.position.y = TORUS_KNOT.MESH.POSITION_Y;
-    this.scene.add(this.mesh);
+    this.material = this.model.children[0].material;
+    this.material.map.anisotropy = MODEL.MATERIAL.ANISOTROPY;
   }
 
   async setTransformControls() {
@@ -40,7 +28,7 @@ export default class Dummy {
     const { TransformControls } = await import('three/examples/jsm/controls/TransformControls.js');
 
     this.transformControls = new TransformControls(camera.instance, canvas);
-    this.transformControls.attach(this.mesh);
+    this.transformControls.attach(this.model);
 
     const helper = this.transformControls.getHelper();
     this.scene.add(helper);
@@ -70,7 +58,7 @@ export default class Dummy {
   async debug(inspector) {
     await this.setTransformControls();
 
-    this.gui = inspector.createParameters('Dummy');
+    this.gui = inspector.createParameters('Model');
 
     this.gui
       .add(this.transformControls, 'enabled')
@@ -82,8 +70,7 @@ export default class Dummy {
 
   destroy() {
     this.destroyTransformControls?.();
-    this.scene.remove(this.mesh);
-    this.geometry.dispose();
+    this.scene.remove(this.model);
     this.material.dispose();
   }
 }
