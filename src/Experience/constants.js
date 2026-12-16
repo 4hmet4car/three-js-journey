@@ -1,4 +1,9 @@
-import { NoToneMapping, PCFShadowMap, SRGBColorSpace } from 'three/webgpu';
+import {
+  DoubleSide,
+  NoToneMapping,
+  PCFShadowMap,
+  SRGBColorSpace,
+} from 'three/webgpu';
 
 export const CAMERA = {
   FOV: 25,
@@ -36,5 +41,28 @@ export const RENDERER = {
 export const MODEL = {
   MATERIAL: {
     ANISOTROPY: 8,
+  },
+};
+
+export const SMOKE = {
+  GEOMETRY: {
+    WIDTH: 1,
+    HEIGHT: 1,
+    WIDTH_SEGMENTS: 16,
+    HEIGHT_SEGMENTS: 64,
+    TRANSLATE_X: 0,
+    TRANSLATE_Y: 0.5,
+    TRANSLATE_Z: 0,
+    SCALE_X: 1.5,
+    SCALE_Y: 6,
+    SCALE_Z: 1.5,
+  },
+  MATERIAL: {
+    SIDE: DoubleSide,
+    TRANSPARENT: true,
+    DEPTH_WRITE: false,
+  },
+  MESH: {
+    POSITION_Y: 1.83,
   },
 };
