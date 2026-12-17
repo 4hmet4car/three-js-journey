@@ -33,7 +33,8 @@ export default class Renderer {
     this.instance.setPixelRatio(this.sizes.pixelRatio);
   }
 
-  register() {
+  async register() {
+    await this.instance.init();
     this.instance.setAnimationLoop(this.experience.update);
   }
 
@@ -49,9 +50,11 @@ export default class Renderer {
   async debug(inspector) {
     this.gui = inspector.createParameters('Renderer');
 
-    this.gui.addColor(rendererParameters, 'clearColor').onChange((value) => {
-      this.instance.setClearColor(value);
-    });
+    this.gui
+      .addColor(rendererParameters, 'clearColor')
+      .onChange((value) => {
+        this.instance.setClearColor(value);
+      });
   }
 
   stop() {

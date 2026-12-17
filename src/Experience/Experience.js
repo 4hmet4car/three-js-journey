@@ -49,14 +49,20 @@ export default class Experience {
     this.debug = new Debug();
 
     // Resources event listener
-    this.resources.addEventListener('allItemsLoaded', this.onAllItemsLoaded);
+    this.resources.addEventListener(
+      'allItemsLoaded',
+      this.onAllItemsLoaded,
+    );
 
     // Resize event listener
     this.sizes.addEventListener('resize', this.onResize);
 
-    // Register animation loop
-    this.renderer.register();
+    this.init();
+  }
 
+  async init() {
+    // Register animation loop
+    await this.renderer.register();
     // Load items
     this.resources.load();
   }
@@ -65,7 +71,10 @@ export default class Experience {
   // after the first call
   // defined with fat arrows so it retains the context
   onAllItemsLoaded = () => {
-    this.resources.removeEventListener('allItemsLoaded', this.onAllItemsLoaded);
+    this.resources.removeEventListener(
+      'allItemsLoaded',
+      this.onAllItemsLoaded,
+    );
     this.world.init();
     this.debug.init();
   };
@@ -94,7 +103,10 @@ export default class Experience {
 
     // Remove event listeners
     this.sizes.removeEventListener('resize', this.onResize);
-    this.sizes.removeEventListener('allItemsLoaded', this.onAllItemsLoaded);
+    this.sizes.removeEventListener(
+      'allItemsLoaded',
+      this.onAllItemsLoaded,
+    );
 
     // Destroy world, camera, and utilities
     this.debug.destroy();

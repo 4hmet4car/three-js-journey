@@ -61,6 +61,8 @@ export const SMOKE = {
     SIDE: DoubleSide,
     TRANSPARENT: true,
     DEPTH_WRITE: false,
+    WIREFRAME: false,
+    COLOR: 0x7e583a,
   },
   MESH: {
     POSITION_Y: 1.83,
