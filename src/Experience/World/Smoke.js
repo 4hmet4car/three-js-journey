@@ -60,7 +60,7 @@ export default class Smoke {
     });
 
     // Position
-    const foo = Fn(() => {
+    const vertexDisplacer = Fn(() => {
       const newPosition = positionLocal;
 
       // Twist
@@ -88,7 +88,8 @@ export default class Smoke {
       return newPosition;
     });
 
-    this.material.positionNode = foo();
+    this.material.positionNode =
+      vertexDisplacer();
 
     // Opacity
     const smoke = mx_noise_float(
