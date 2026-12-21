@@ -1,3 +1,5 @@
+import { CineonToneMapping } from 'three/webgpu';
+
 export const cameraParameters = {
   enablePan: true,
   enableZoom: true,
@@ -7,6 +9,8 @@ export const cameraParameters = {
 
 export const rendererParameters = {
   clearColor: 0x111111,
+  toneMapping: CineonToneMapping,
+  exposure: 1.5,
 };
 
 export const skyParameters = {

@@ -1,6 +1,5 @@
 import {
   FrontSide,
-  NoToneMapping,
   PCFShadowMap,
   SRGBColorSpace,
 } from 'three/webgpu';
@@ -31,10 +30,6 @@ export const RENDERER = {
     TYPE: PCFShadowMap,
     AUTO_UPDATE: true,
     NEEDS_UPDATE: true,
-  },
-  TONEMAPPING: {
-    EXPOSURE: 1,
-    TYPE: NoToneMapping,
   },
 };
 

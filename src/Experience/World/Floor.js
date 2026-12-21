@@ -59,8 +59,9 @@ export default class Floor {
   }
 
   async debug(inspector) {
-    this.gui =
-      inspector.createParameters('Floor');
+    this.gui = inspector
+      .createParameters('Floor')
+      .close();
 
     this.gui
       .addColor(floorParameters.material, 'color')

@@ -1,7 +1,10 @@
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PerspectiveCamera } from 'three/webgpu';
 import Experience from './Experience.js';
-import { CAMERA, ORBIT_CONTROLS } from './constants.js';
+import {
+  CAMERA,
+  ORBIT_CONTROLS,
+} from './constants.js';
 import { cameraParameters } from './parameters.js';
 
 export default class Camera {
@@ -24,23 +27,34 @@ export default class Camera {
     );
 
     this.instance.position
-      .set(CAMERA.POSITION_X, CAMERA.POSITION_Y, CAMERA.POSITION_Z)
+      .set(
+        CAMERA.POSITION_X,
+        CAMERA.POSITION_Y,
+        CAMERA.POSITION_Z,
+      )
       .divideScalar(CAMERA.ZOOM);
 
     this.scene.add(this.instance);
   }
 
   setOrbitControls() {
-    this.controls = new OrbitControls(this.instance, this.canvas);
+    this.controls = new OrbitControls(
+      this.instance,
+      this.canvas,
+    );
     this.controls.target.set(
       ORBIT_CONTROLS.TARGET_X,
       ORBIT_CONTROLS.TARGET_Y,
       ORBIT_CONTROLS.TARGET_Z,
     );
-    this.controls.enablePan = cameraParameters.enablePan;
-    this.controls.enableZoom = cameraParameters.enableZoom;
-    this.controls.enableRotate = cameraParameters.enableRotate;
-    this.controls.enableDamping = cameraParameters.enableDamping;
+    this.controls.enablePan =
+      cameraParameters.enablePan;
+    this.controls.enableZoom =
+      cameraParameters.enableZoom;
+    this.controls.enableRotate =
+      cameraParameters.enableRotate;
+    this.controls.enableDamping =
+      cameraParameters.enableDamping;
   }
 
   resize() {
@@ -53,23 +67,33 @@ export default class Camera {
   }
 
   async debug(inspector) {
-    this.gui = inspector.createParameters('Camera');
+    this.gui = inspector
+      .createParameters('Camera')
+      .close();
 
-    this.gui.add(cameraParameters, 'enablePan').onChange((value) => {
-      this.controls.enablePan = value;
-    });
+    this.gui
+      .add(cameraParameters, 'enablePan')
+      .onChange((value) => {
+        this.controls.enablePan = value;
+      });
 
-    this.gui.add(cameraParameters, 'enableZoom').onChange((value) => {
-      this.controls.enableZoom = value;
-    });
+    this.gui
+      .add(cameraParameters, 'enableZoom')
+      .onChange((value) => {
+        this.controls.enableZoom = value;
+      });
 
-    this.gui.add(cameraParameters, 'enableRotate').onChange((value) => {
-      this.controls.enableRotate = value;
-    });
+    this.gui
+      .add(cameraParameters, 'enableRotate')
+      .onChange((value) => {
+        this.controls.enableRotate = value;
+      });
 
-    this.gui.add(cameraParameters, 'enableDamping').onChange((value) => {
-      this.controls.enableDamping = value;
-    });
+    this.gui
+      .add(cameraParameters, 'enableDamping')
+      .onChange((value) => {
+        this.controls.enableDamping = value;
+      });
   }
 
   destroy() {

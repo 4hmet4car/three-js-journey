@@ -97,8 +97,9 @@ export default class Anvil {
   async debug(inspector) {
     await this.setTransformControls();
 
-    this.gui =
-      inspector.createParameters('Anvil');
+    this.gui = inspector
+      .createParameters('Anvil')
+      .close();
 
     this.gui
       .add(this.transformControls, 'enabled')
