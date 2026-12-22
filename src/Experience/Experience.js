@@ -8,6 +8,7 @@ import Time from './Utils/Time.js';
 import World from './World/World.js';
 
 import sources from './sources.js';
+import PostProcessor from './PostProcessor.js';
 
 // Singleton
 let instance = null;
@@ -45,6 +46,9 @@ export default class Experience {
     // Renderer
     this.renderer = new Renderer();
 
+    // PostProcessor
+    this.postProcessor = new PostProcessor();
+
     // Debug
     this.debug = new Debug();
 
@@ -61,7 +65,6 @@ export default class Experience {
   async init() {
     // Register animation loop
     await this.renderer.register();
-    this.renderer.register();
 
     // Load items
     this.resources.load();
@@ -90,7 +93,8 @@ export default class Experience {
     this.time.update();
     this.world.update();
     this.camera.update();
-    this.renderer.update();
+    // this.renderer.update();
+    this.postProcessor.update();
   };
 
   // Async recommended for WebGPU renderer disposal

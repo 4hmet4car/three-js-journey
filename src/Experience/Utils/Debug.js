@@ -20,6 +20,7 @@ export default class Debug {
       await this.experience.world.debug(this.inspector);
       await this.experience.camera.debug(this.inspector);
       await this.experience.renderer.debug(this.inspector);
+      await this.experience.postProcessor.debug(this.inspector);
     }
   }
 

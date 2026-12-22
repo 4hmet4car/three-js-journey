@@ -40,3 +40,10 @@ export const floorParameters = {
     color: 0xffffff,
   },
 };
+
+export const postProcessingParameters = {
+  bloom: {
+    threshold: 0.25,
+    strength: 1,
+  },
+};

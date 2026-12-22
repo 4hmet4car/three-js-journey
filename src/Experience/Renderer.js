@@ -30,65 +30,38 @@ export default class Renderer {
       forceWebGL: RENDERER.FORCE_WEBGL,
       powerPreference: RENDERER.POWER_PREFERENCE,
     });
-    this.instance.setClearColor(
-      rendererParameters.clearColor,
-    );
-    this.instance.shadowMap.enabled =
-      RENDERER.SHADOWMAP.ENABLED;
-    this.instance.shadowMap.type =
-      RENDERER.SHADOWMAP.TYPE;
-    this.instance.shadowMap.autoUpdate =
-      RENDERER.SHADOWMAP.AUTO_UPDATE;
-    this.instance.shadowMap.needsUpdate =
-      RENDERER.SHADOWMAP.NEEDS_UPDATE;
-    this.instance.toneMapping =
-      rendererParameters.toneMapping;
-    this.instance.toneMappingExposure =
-      rendererParameters.exposure;
-    this.instance.outputColorSpace =
-      RENDERER.OUTPUT_COLOR_SPACE;
-    this.instance.setSize(
-      this.sizes.width,
-      this.sizes.height,
-    );
-    this.instance.setPixelRatio(
-      this.sizes.pixelRatio,
-    );
+    this.instance.setClearColor(rendererParameters.clearColor);
+    this.instance.shadowMap.enabled = RENDERER.SHADOWMAP.ENABLED;
+    this.instance.shadowMap.type = RENDERER.SHADOWMAP.TYPE;
+    this.instance.shadowMap.autoUpdate = RENDERER.SHADOWMAP.AUTO_UPDATE;
+    this.instance.shadowMap.needsUpdate = RENDERER.SHADOWMAP.NEEDS_UPDATE;
+    this.instance.toneMapping = rendererParameters.toneMapping;
+    this.instance.toneMappingExposure = rendererParameters.exposure;
+    this.instance.outputColorSpace = RENDERER.OUTPUT_COLOR_SPACE;
+    this.instance.setSize(this.sizes.width, this.sizes.height);
+    this.instance.setPixelRatio(this.sizes.pixelRatio);
   }
 
   async register() {
     await this.instance.init();
-    this.instance.setAnimationLoop(
-      this.experience.update,
-    );
+    this.instance.setAnimationLoop(this.experience.update);
   }
 
   resize() {
-    this.instance.setSize(
-      this.sizes.width,
-      this.sizes.height,
-    );
-    this.instance.setPixelRatio(
-      this.sizes.pixelRatio,
-    );
+    this.instance.setSize(this.sizes.width, this.sizes.height);
+    this.instance.setPixelRatio(this.sizes.pixelRatio);
   }
 
   update() {
-    this.instance.render(
-      this.scene,
-      this.camera.instance,
-    );
+    this.instance.render(this.scene, this.camera.instance);
   }
 
   async debug(inspector) {
-    this.gui =
-      inspector.createParameters('Renderer');
+    this.gui = inspector.createParameters('Renderer');
 
-    this.gui
-      .addColor(rendererParameters, 'clearColor')
-      .onChange((value) => {
-        this.instance.setClearColor(value);
-      });
+    this.gui.addColor(rendererParameters, 'clearColor').onChange((value) => {
+      this.instance.setClearColor(value);
+    });
 
     this.gui
       .add(rendererParameters, 'toneMapping', {
@@ -104,17 +77,9 @@ export default class Renderer {
         this.instance.toneMapping = event;
       });
 
-    this.gui
-      .add(
-        rendererParameters,
-        'exposure',
-        1,
-        10,
-        0.01,
-      )
-      .onChange((event) => {
-        this.instance.toneMappingExposure = event;
-      });
+    this.gui.add(rendererParameters, 'exposure', 1, 10, 0.01).onChange((event) => {
+      this.instance.toneMappingExposure = event;
+    });
   }
 
   stop() {
