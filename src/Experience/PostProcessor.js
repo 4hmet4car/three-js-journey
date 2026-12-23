@@ -1,11 +1,12 @@
 import { RenderPipeline } from 'three/webgpu';
 import Experience from './Experience.js';
-import { pass, vec2 } from 'three/tsl';
+import { mrt, normalWorld, output, pass, renderOutput, vec2 } from 'three/tsl';
 import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js';
 import { postProcessingParameters } from './parameters.js';
 import { chromaticAberration } from 'three/examples/jsm/tsl/display/ChromaticAberrationNode.js';
 import { pixelationPass } from 'three/examples/jsm/tsl/display/PixelationPassNode.js';
 import { sobel } from 'three/examples/jsm/tsl/display/SobelOperatorNode.js';
+import { fxaa } from 'three/examples/jsm/tsl/display/FXAANode.js';
 
 export default class PostProcessor {
   constructor() {
@@ -16,19 +17,34 @@ export default class PostProcessor {
 
     this.setRenderPipeline();
     this.setScenePass();
+    // this.setMultipleRenderTargets();
     // this.setPixelationPass();
-    this.setBloomPass();
+    // this.setBloomPass();
     // this.setChromaticAberrationPass();
     // this.setSobelPass();
+    this.setOutputColorTransformPass();
+    this.setFXAAPass();
   }
 
   setRenderPipeline() {
     this.renderPipeline = new RenderPipeline(this.renderer.instance);
+    this.renderPipeline.outputColorTransform = false;
   }
 
   setScenePass() {
     this.scenePass = pass(this.scene, this.camera.instance);
     this.renderPipeline.outputNode = this.scenePass;
+  }
+
+  setMultipleRenderTargets() {
+    this.scenePass.setMRT(
+      mrt({
+        output: output,
+        foo: normalWorld,
+      }),
+    );
+
+    this.renderPipeline.outputNode = this.scenePass.getTextureNode('output');
   }
 
   setBloomPass() {
@@ -57,8 +73,17 @@ export default class PostProcessor {
   }
 
   setSobelPass() {
-    this.sobelPass = sobel(this.renderPipeline.outputNode);
+    this.sobelPass = sobel(this.scenePass.getTextureNode('foo')).remapClamp(0.2, 1, 0, 1);
     this.renderPipeline.outputNode = this.renderPipeline.outputNode.add(this.sobelPass);
+  }
+
+  setOutputColorTransformPass() {
+    this.renderPipeline.outputNode = renderOutput(this.renderPipeline.outputNode);
+  }
+
+  setFXAAPass() {
+    this.fxaaPass = fxaa(this.renderPipeline.outputNode);
+    this.renderPipeline.outputNode = this.fxaaPass;
   }
 
   async debug(inspector) {

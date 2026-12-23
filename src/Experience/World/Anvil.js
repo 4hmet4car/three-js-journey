@@ -20,18 +20,15 @@ export default class Anvil {
     this.model.scene.traverse((child) => {
       if (child.isMesh) {
         child.material.side = ANVIL.MATERIAL.SIDE;
-        child.material.shadowSide =
-          ANVIL.MATERIAL.SHADOW_SIDE;
+        child.material.shadowSide = ANVIL.MATERIAL.SHADOW_SIDE;
         child.castShadow = ANVIL.MESH.CAST_SHADOW;
-        child.receiveShadow =
-          ANVIL.MESH.RECEIVE_SHADOW;
+        child.receiveShadow = ANVIL.MESH.RECEIVE_SHADOW;
       }
     });
   }
 
   addModel() {
-    this.model.scene.position.y =
-      ANVIL.MESH.POSITION_Y;
+    this.model.scene.position.y = ANVIL.MESH.POSITION_Y;
     this.scene.add(this.model.scene);
   }
 
@@ -39,74 +36,49 @@ export default class Anvil {
     const camera = this.experience.camera;
     const canvas = this.experience.canvas;
 
-    const { TransformControls } =
-      await import('three/examples/jsm/controls/TransformControls.js');
+    const { TransformControls } = await import('three/examples/jsm/controls/TransformControls.js');
 
-    this.transformControls =
-      new TransformControls(
-        camera.instance,
-        canvas,
-      );
-    this.transformControls.attach(
-      this.model.scene,
-    );
+    this.transformControls = new TransformControls(camera.instance, canvas);
+    this.transformControls.attach(this.model.scene);
 
-    const helper =
-      this.transformControls.getHelper();
+    const helper = this.transformControls.getHelper();
     this.scene.add(helper);
 
     const disableOrbitControls = (event) => {
       camera.controls.enabled = !event.value;
     };
-    this.transformControls.addEventListener(
-      'dragging-changed',
-      disableOrbitControls,
-    );
+    this.transformControls.addEventListener('dragging-changed', disableOrbitControls);
 
     const switchTransformMode = (event) => {
-      if (event.key === 'g')
-        this.transformControls.setMode(
-          'translate',
-        );
-      else if (event.key === 'r')
-        this.transformControls.setMode('rotate');
-      else if (event.key === 's')
-        this.transformControls.setMode('scale');
+      if (event.key === 'g') this.transformControls.setMode('translate');
+      else if (event.key === 'r') this.transformControls.setMode('rotate');
+      else if (event.key === 's') this.transformControls.setMode('scale');
     };
-    window.addEventListener(
-      'keydown',
-      switchTransformMode,
-    );
+    window.addEventListener('keydown', switchTransformMode);
 
     this.destroyTransformControls = () => {
-      this.transformControls.removeEventListener(
-        'dragging-changed',
-        disableOrbitControls,
-      );
-      window.removeEventListener(
-        'keydown',
-        switchTransformMode,
-      );
+      this.transformControls.removeEventListener('dragging-changed', disableOrbitControls);
+      window.removeEventListener('keydown', switchTransformMode);
       this.transformControls.detach();
       this.scene.remove(helper);
       helper.dispose();
       this.transformControls.dispose();
     };
+
+    this.transformControls.enabled = false;
+    helper.visible = this.transformControls.enabled;
   }
 
   async debug(inspector) {
     await this.setTransformControls();
 
-    this.gui = inspector
-      .createParameters('Anvil')
-      .close();
+    this.gui = inspector.createParameters('Anvil').close();
 
     this.gui
       .add(this.transformControls, 'enabled')
       .name('transformControls')
       .onChange((event) => {
-        this.transformControls.getHelper().visible =
-          event;
+        this.transformControls.getHelper().visible = event;
       });
   }
 

@@ -57,7 +57,7 @@ export default class Renderer {
   }
 
   async debug(inspector) {
-    this.gui = inspector.createParameters('Renderer');
+    this.gui = inspector.createParameters('Renderer').close();
 
     this.gui.addColor(rendererParameters, 'clearColor').onChange((value) => {
       this.instance.setClearColor(value);

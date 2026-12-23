@@ -1,8 +1,4 @@
-import {
-  FrontSide,
-  PCFShadowMap,
-  SRGBColorSpace,
-} from 'three/webgpu';
+import { FrontSide, PCFShadowMap, SRGBColorSpace } from 'three/webgpu';
 
 export const CAMERA = {
   FOV: 35,
@@ -22,7 +18,7 @@ export const ORBIT_CONTROLS = {
 
 export const RENDERER = {
   POWER_PREFERENCE: 'high-performance',
-  ANTIALIAS: true,
+  ANTIALIAS: false,
   FORCE_WEBGL: false,
   OUTPUT_COLOR_SPACE: SRGBColorSpace,
   SHADOWMAP: {
