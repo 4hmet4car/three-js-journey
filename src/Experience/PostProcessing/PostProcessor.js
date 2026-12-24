@@ -1,12 +1,25 @@
-import { RenderPipeline } from 'three/webgpu';
-import Experience from './Experience.js';
-import { mrt, normalWorld, output, pass, renderOutput, vec2 } from 'three/tsl';
 import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js';
-import { postProcessingParameters } from './parameters.js';
 import { chromaticAberration } from 'three/examples/jsm/tsl/display/ChromaticAberrationNode.js';
+import { fxaa } from 'three/examples/jsm/tsl/display/FXAANode.js';
 import { pixelationPass } from 'three/examples/jsm/tsl/display/PixelationPassNode.js';
 import { sobel } from 'three/examples/jsm/tsl/display/SobelOperatorNode.js';
-import { fxaa } from 'three/examples/jsm/tsl/display/FXAANode.js';
+import {
+  color,
+  convertToTexture,
+  mrt,
+  normalWorld,
+  output,
+  pass,
+  renderOutput,
+  texture,
+  time,
+  uv,
+  vec2,
+} from 'three/tsl';
+import { RenderPipeline } from 'three/webgpu';
+import Experience from '../Experience.js';
+import { postProcessingParameters } from '../parameters.js';
+import { shatter } from './ShatterNode.js';
 
 export default class PostProcessor {
   constructor() {
@@ -22,6 +35,8 @@ export default class PostProcessor {
     // this.setBloomPass();
     // this.setChromaticAberrationPass();
     // this.setSobelPass();
+    // this.setDrunkPass();
+    this.setShatterPass();
     this.setOutputColorTransformPass();
     this.setFXAAPass();
   }
@@ -75,6 +90,21 @@ export default class PostProcessor {
   setSobelPass() {
     this.sobelPass = sobel(this.scenePass.getTextureNode('foo')).remapClamp(0.2, 1, 0, 1);
     this.renderPipeline.outputNode = this.renderPipeline.outputNode.add(this.sobelPass);
+  }
+
+  setDrunkPass() {
+    const drunkTexture = convertToTexture(this.renderPipeline.outputNode);
+    // prettier-ignore
+    const waveUV = vec2(
+      uv().x,
+      uv().y.add(uv().x.add(time.mul(0.1)).mul(7).sin().mul(0.1))
+    );
+    this.renderPipeline.outputNode = texture(drunkTexture, waveUV).mul(color('aquamarine'));
+  }
+
+  setShatterPass() {
+    this.shatterPass = shatter(this.renderPipeline.outputNode);
+    this.renderPipeline.outputNode = this.shatterPass;
   }
 
   setOutputColorTransformPass() {

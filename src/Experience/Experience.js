@@ -8,7 +8,7 @@ import Time from './Utils/Time.js';
 import World from './World/World.js';
 
 import sources from './sources.js';
-import PostProcessor from './PostProcessor.js';
+import PostProcessor from './PostProcessing/PostProcessor.js';
 
 // Singleton
 let instance = null;

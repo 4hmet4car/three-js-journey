@@ -42,7 +42,7 @@ export default class Floor {
     const fade = uv().sub(0.5).length().smoothstep(0.5, 0.2);
     this.material.opacityNode = fade;
 
-    this.material.colorNode = vec3(uv().x.mul(10).fract().step(0.5));
+    // this.material.colorNode = vec3(uv().x.mul(10).fract().step(0.5));
   }
 
   setMesh() {
