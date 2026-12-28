@@ -46,4 +46,13 @@ export const postProcessingParameters = {
     threshold: 0.25,
     strength: 1,
   },
+  shatter: {
+    subdivision: 3,
+    seed: 18,
+    progress: 0.5,
+    thickness: 0.02,
+    _color: 0xff824d,
+    colorStrength: 3,
+    offsetStrength: 0.05,
+  },
 };

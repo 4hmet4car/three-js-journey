@@ -13,6 +13,7 @@ import {
   renderOutput,
   texture,
   time,
+  uniform,
   uv,
   vec2,
 } from 'three/tsl';
@@ -32,11 +33,11 @@ export default class PostProcessor {
     this.setScenePass();
     // this.setMultipleRenderTargets();
     // this.setPixelationPass();
-    // this.setBloomPass();
     // this.setChromaticAberrationPass();
     // this.setSobelPass();
     // this.setDrunkPass();
     this.setShatterPass();
+    this.setBloomPass();
     this.setOutputColorTransformPass();
     this.setFXAAPass();
   }
@@ -103,7 +104,23 @@ export default class PostProcessor {
   }
 
   setShatterPass() {
-    this.shatterPass = shatter(this.renderPipeline.outputNode);
+    const subdivision = uniform(postProcessingParameters.shatter.subdivision);
+    const seed = uniform(postProcessingParameters.shatter.seed, 'int');
+    const progress = uniform(postProcessingParameters.shatter.progress);
+    const thickness = uniform(postProcessingParameters.shatter.thickness);
+    const _color = uniform(color(postProcessingParameters.shatter._color));
+    const colorStrength = uniform(postProcessingParameters.shatter.colorStrength);
+    const offsetStrength = uniform(postProcessingParameters.shatter.offsetStrength);
+    this.shatterPass = shatter(
+      this.renderPipeline.outputNode,
+      subdivision,
+      seed,
+      progress,
+      thickness,
+      _color,
+      colorStrength,
+      offsetStrength,
+    );
     this.renderPipeline.outputNode = this.shatterPass;
   }
 
@@ -119,13 +136,63 @@ export default class PostProcessor {
   async debug(inspector) {
     this.gui = inspector.createParameters('Post-processing');
 
-    this.bloomGui = this.gui.addFolder('bloom');
+    this.bloomGui = this.gui.addFolder('bloom').close();
+    // prettier-ignore
     this.bloomGui
       .add(postProcessingParameters.bloom, 'threshold', 0, 2, 0.01)
-      .onChange((value) => (this.bloomPass.threshold.value = value));
+      .onChange((value) => {
+      this.bloomPass.threshold.value = value;
+    });
+    // prettier-ignore
     this.bloomGui
       .add(postProcessingParameters.bloom, 'strength', 0, 2, 0.01)
-      .onChange((value) => (this.bloomPass.strength.value = value));
+      .onChange((value) => {
+      this.bloomPass.strength.value = value;
+    });
+
+    this.shatterGui = this.gui.addFolder('shatter');
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'subdivision', 1, 10, 1)
+      .onChange((value) => {
+        this.shatterPass.subdivision.value = value;
+      });
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'seed', 1, 100, 1)
+      .onChange((value) => {
+      this.shatterPass.seed.value = value;
+    });
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'progress', 0, 1, 0.001)
+      .onChange((value) => {
+      this.shatterPass.progress.value = value;
+    });
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'thickness', 0, 0.05, 0.0001)
+      .onChange((value) => {
+      this.shatterPass.thickness.value = value;
+    });
+    // prettier-ignore
+    this.shatterGui
+      .addColor(postProcessingParameters.shatter, '_color')
+      .onChange((value) => {
+      this.shatterPass._color.value.set(value);
+    });
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'colorStrength', 1, 10, 0.01)
+      .onChange((value) => {
+      this.shatterPass.colorStrength.value = value;
+    });
+    // prettier-ignore
+    this.shatterGui
+      .add(postProcessingParameters.shatter, 'offsetStrength', 0, 0.2, 0.0001)
+      .onChange((value) => {
+      this.shatterPass.offsetStrength.value = value;
+    });
   }
 
   update() {
