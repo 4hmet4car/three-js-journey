@@ -20,7 +20,7 @@ import { voronoi } from './voronoi.js';
 
 export class ShatterNode extends Node {
   static get type() {
-    return 'Shatter';
+    return 'ShatterNode';
   }
 
   constructor(
