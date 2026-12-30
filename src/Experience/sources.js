@@ -52,6 +52,11 @@ export default [
   //     path: 'picture-3.png'
   // },
   {
+    name: 'hexagonsTexture',
+    type: 'texture',
+    path: 'hexagons.png',
+  },
+  {
     name: 'floorColor',
     type: 'texture',
     path: 'floor-color.jpg',

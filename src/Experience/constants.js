@@ -29,6 +29,14 @@ export const RENDERER = {
   },
 };
 
+export const SHIELD = {
+  GEOMETRY: {
+    RADIUS: 1,
+    WIDTH_SEGMENTS: 32,
+    HEIGHT_SEGMENTS: 32,
+  },
+};
+
 export const ANVIL = {
   MATERIAL: {
     SIDE: FrontSide,
