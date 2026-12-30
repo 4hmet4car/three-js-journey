@@ -49,6 +49,7 @@ export default class Floor {
     this.mesh = new Mesh(this.geometry, this.material);
     this.mesh.rotation.x = FLOOR.MESH.ROTATION_X;
     this.mesh.receiveShadow = FLOOR.MESH.RECEIVE_SHADOW;
+    this.mesh.renderOrder = -1;
     this.scene.add(this.mesh);
   }
 

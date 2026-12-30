@@ -19,14 +19,14 @@ export const skyParameters = {
   mieCoefficient: 0.02,
   mieDirectionalG: 0.35,
   elevation: 0.4,
-  azimuth: 100,
+  azimuth: 52,
   cloudCoverage: 0.4,
   cloudDensity: 0.4,
   cloudElevation: 0.5,
 };
 
 export const directionalLightParameters = {
-  color: 0xffffff,
+  color: 0xffaf85,
   intensity: 3,
 };
 
@@ -43,16 +43,7 @@ export const floorParameters = {
 
 export const postProcessingParameters = {
   bloom: {
-    threshold: 0.25,
-    strength: 1,
-  },
-  shatter: {
-    subdivision: 3,
-    seed: 18,
-    progress: 0.5,
-    thickness: 0.02,
-    _color: 0xff824d,
-    colorStrength: 3,
-    offsetStrength: 0.05,
+    threshold: 0,
+    strength: 0.05,
   },
 };

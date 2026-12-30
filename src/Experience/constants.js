@@ -3,7 +3,7 @@ import { FrontSide, PCFShadowMap, SRGBColorSpace } from 'three/webgpu';
 export const CAMERA = {
   FOV: 35,
   POSITION_X: 5,
-  POSITION_Y: 2.5,
+  POSITION_Y: 3,
   POSITION_Z: 2.5,
   NEAR: 0.1,
   FAR: 100,
@@ -12,7 +12,7 @@ export const CAMERA = {
 
 export const ORBIT_CONTROLS = {
   TARGET_X: 0,
-  TARGET_Y: 1.25,
+  TARGET_Y: 1,
   TARGET_Z: 0,
 };
 
@@ -62,10 +62,9 @@ export const ENVIRONMENT = {
     COLOR: 0xffffff,
     INTENSITY: 3,
 
-    POSITION_X: 2,
+    POSITION_X: 1,
     POSITION_Y: 1,
-    POSITION_Z: -0.75,
-    POSITION_MULTIPLIER: 10,
+    POSITION_Z: 0.75,
 
     CAST_SHADOW: true,
     SHADOW_CAMERA_TOP: 10,
@@ -79,6 +78,6 @@ export const ENVIRONMENT = {
   },
   AMBIENT_LIGHT: {
     COLOR: 0x859dff,
-    INTENSITY: 0.75,
+    INTENSITY: 1.25,
   },
 };

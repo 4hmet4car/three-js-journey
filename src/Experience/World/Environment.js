@@ -63,14 +63,11 @@ export default class Environment {
       directionalLightParameters.color,
       directionalLightParameters.intensity,
     );
-    this.directionalLight.position
-      .set(
-        ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_X,
-        ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_Y,
-        ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_Z,
-      )
-      .normalize()
-      .multiplyScalar(ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_MULTIPLIER);
+    this.directionalLight.position.set(
+      ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_X,
+      ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_Y,
+      ENVIRONMENT.DIRECTIONAL_LIGHT.POSITION_Z,
+    );
     this.directionalLight.castShadow = ENVIRONMENT.DIRECTIONAL_LIGHT.CAST_SHADOW;
     this.directionalLight.shadow.camera.top = ENVIRONMENT.DIRECTIONAL_LIGHT.SHADOW_CAMERA_TOP;
     this.directionalLight.shadow.camera.right = ENVIRONMENT.DIRECTIONAL_LIGHT.SHADOW_CAMERA_RIGHT;

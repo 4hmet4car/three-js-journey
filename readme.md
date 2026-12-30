@@ -1,9 +1,3 @@
-# Three.js Starter
-
-A modular **Three.js/WebGPU starter template** featuring Three.js Shading Language (TSL), resource management, debugging tools, and a structured application lifecycle.
-
-This project is based on **Lesson 26 of [Bruno Simon's Three.js Journey](https://threejs-journey.com/)**, adapted and extended to support WebGPU, TSL, and modern Three.js features.
-
 ## Setup
 
 Install [Node.js](https://nodejs.org/en/download/) if you haven't already.
